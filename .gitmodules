@@ -1,12 +1,12 @@
 [submodule "OpsSemantica"]
-	path = repos/OpsSemantica
+	path = OpsSemantica
 	url = ../OpsSemantica.git
 [submodule "AgentVision"]
-	path = repos/AgentVision
+	path = AgentVision
 	url = ../AgentVision.git
 [submodule "GoMall"]
-	path = repos/GoMall
+	path = GoMall
 	url = ../GoMall.git
 [submodule "onto_benchmark"]
-	path = repos/onto_benchmark
+	path = onto_benchmark
 	url = ../onto_benchmark.git

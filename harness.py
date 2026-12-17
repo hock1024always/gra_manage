@@ -20,13 +20,13 @@ def selected(full):
 
 def check(full):
     names = selected(full)
-    paths = {f"repos/{name}" for name in REPOS}
-    links = {row.split("\t")[1] for row in run("git", "ls-files", "-s", "--", "repos").splitlines()
+    paths = set(REPOS)
+    links = {row.split("\t")[1] for row in run("git", "ls-files", "-s").splitlines()
              if row.startswith("160000 ")}
     if links != paths:
         raise ValueError("workspace.json and Git submodule pins disagree")
     for name in REPOS:
-        path = f"repos/{name}"
+        path = name
         for field, expected in (("path", path), ("url", f"../{name}.git")):
             if run("git", "config", "-f", ".gitmodules", f"submodule.{name}.{field}") != expected:
                 raise ValueError(f"{name}: check .gitmodules {field}")
@@ -45,7 +45,7 @@ def check(full):
 
 
 def bootstrap(full):
-    paths = [f"repos/{name}" for name in selected(full)]
+    paths = selected(full)
     for path in paths:
         if (ROOT / path / ".git").exists():
             if run("git", "-C", path, "status", "--porcelain"):
@@ -56,14 +56,14 @@ def bootstrap(full):
 
 
 def component(name, *args, data=None):
-    script = ROOT / "repos" / name / REPOS[name]["entry"]
+    script = ROOT / name / REPOS[name]["entry"]
     return run(sys.executable, "-B", script, *args, data=data)
 
 
 def replay(scenario, full):
     spec = CONFIG["scenarios"][scenario]
     folder = ROOT / "scenarios" / scenario
-    app = ROOT / "repos" / spec["application"]
+    app = ROOT / spec["application"]
     graph = folder / "graph.json"
     for edge in json.loads(graph.read_text())["edges"]:
         source = (app / edge["provenance"]).resolve()
@@ -81,7 +81,7 @@ def replay(scenario, full):
         print(f"Graph OK: {len(reachable)} reachable entities including start")
     else:
         print("Public mode: graph traversal skipped")
-    case = ROOT / "repos/onto_benchmark/cases" / scenario
+    case = ROOT / "onto_benchmark/cases" / scenario
     print(component("onto_benchmark", case, data=sessions))
 
 

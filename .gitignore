@@ -6,3 +6,6 @@ __pycache__/
 *.pyc
 artifacts/
 tmp/
+
+# Existing local checkouts preserved during workspace migration
+/_local_checkouts/

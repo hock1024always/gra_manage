@@ -12,7 +12,7 @@ FULL = "--full" in sys.argv
 
 
 def invoke(script, *args, data=""):
-    return subprocess.run([sys.executable, "-B", ROOT / "repos" / script, *args],
+    return subprocess.run([sys.executable, "-B", ROOT / script, *args],
                           cwd=ROOT, text=True, input=data, capture_output=True)
 
 
@@ -44,7 +44,7 @@ class Regression(unittest.TestCase):
         self.assertIn("missing parent", collect(self.spans).stderr)
 
     def test_guess_without_evidence(self):
-        result = invoke("onto_benchmark/evaluate.py", "repos/onto_benchmark/cases/gomall",
+        result = invoke("onto_benchmark/evaluate.py", "onto_benchmark/cases/gomall",
                         data=collect(self.spans[1:]).stdout)
         self.assertEqual(result.returncode, 1)
         scores = json.loads(result.stdout)

@@ -2,13 +2,15 @@
 
 用一组固定版本的仓库，复现一次运维调查和一次 AI 客服核实。主仓管理场景绑定、组件协议和回归测试，业务服务独立部署。
 
+工作区根目录就是 gra_manage 的 Git 根目录。四个子模块直接位于根目录，已有主仓时从根目录运行命令即可。
+
 ## 快速复现
 
 需要 Git 和 Python 3.9+，仅使用标准库。公开版无需模型密钥、容器或私有仓权限。
 
 ```bash
-git clone https://github.com/hock1024always/gra_manage.git
-cd gra_manage
+git clone https://github.com/hock1024always/gra_manage.git graduation_project
+cd graduation_project
 python3 harness.py bootstrap
 python3 harness.py test
 ```
@@ -35,10 +37,10 @@ python3 harness.py test --full
 
 | 子模块 | 维护范围 |
 | --- | --- |
-| [OpsSemantica](repos/OpsSemantica) · 私有 | Ontology / UModel 语义层、图、查询运行时与 CLI |
-| [AgentVision](repos/AgentVision) | Agent 轨迹采集与聚合，当前从 JSONL 离线聚合 |
-| [GoMall](repos/GoMall) | 独立电商应用，提供商品服务与基础设施上下文 |
-| [onto_benchmark](repos/onto_benchmark) | 任务、参考答案、验收器、外部基准索引 |
+| [OpsSemantica](OpsSemantica) · 私有 | Ontology / UModel 语义层、图、查询运行时与 CLI |
+| [AgentVision](AgentVision) | Agent 轨迹采集与聚合，当前从 JSONL 离线聚合 |
+| [GoMall](GoMall) | 独立电商应用，提供商品服务与基础设施上下文 |
+| [onto_benchmark](onto_benchmark) | 任务、参考答案、验收器、外部基准索引 |
 
 各子仓使用 Git submodule 锁定提交。[workspace.json](workspace.json) 管理职责与场景入口。子模块 URL 相对主仓解析，同一 GitHub 账户下可使用 SSH 或 HTTPS。
 
