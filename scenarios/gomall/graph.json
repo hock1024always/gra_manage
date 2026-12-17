@@ -1,0 +1,13 @@
+{
+  "nodes": [
+    {"id":"product:42","domain":"business"},
+    {"id":"service:catalog","domain":"service"},
+    {"id":"cache:catalog","domain":"infrastructure"},
+    {"id":"store:catalog","domain":"infrastructure"}
+  ],
+  "edges": [
+    {"source":"product:42","relation":"served_by","target":"service:catalog","provenance":"idl/product.proto"},
+    {"source":"service:catalog","relation":"reads_cache","target":"cache:catalog","provenance":"app/product/biz/service/get_product.go"},
+    {"source":"service:catalog","relation":"reads_store","target":"store:catalog","provenance":"app/product/biz/service/get_product.go"}
+  ]
+}

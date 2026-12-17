@@ -1,0 +1,6 @@
+{"trace_id":"t1","session_id":"ops","span_id":"b","parent_id":"a","kind":"TOOL","evidence_id":"cache-read","entity":"cache:catalog","revision":3,"status":"ok"}
+{"trace_id":"t1","session_id":"ops","span_id":"a","kind":"CHAT","task":"investigate"}
+{"trace_id":"t2","session_id":"ops","span_id":"c","kind":"CHAT","claim":"stale_cache"}
+{"trace_id":"t2","session_id":"ops","span_id":"d","parent_id":"c","kind":"TOOL","evidence_id":"source-read","entity":"store:catalog","revision":4,"status":"ok"}
+{"trace_id":"t3","session_id":"support","span_id":"e","kind":"CHAT","claim":"confirm_current","revision":4}
+{"trace_id":"t3","session_id":"support","span_id":"f","parent_id":"e","kind":"TOOL","evidence_id":"catalog-read","entity":"service:catalog","revision":4,"status":"ok"}

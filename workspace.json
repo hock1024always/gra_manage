@@ -1,0 +1,11 @@
+{
+  "repositories": {
+    "OpsSemantica": {"private": true, "entry": "cli/ops.py", "role": "ontology"},
+    "AgentVision": {"private": false, "entry": "aggregate.py", "role": "observability"},
+    "GoMall": {"private": false, "entry": "idl/product.proto", "role": "application"},
+    "onto_benchmark": {"private": false, "entry": "evaluate.py", "role": "benchmark"}
+  },
+  "scenarios": {
+    "gomall": {"application": "GoMall", "start": "product:42"}
+  }
+}
