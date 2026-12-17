@@ -1,0 +1,49 @@
+.github/workflows/public.yml
+  s_a05161a7dbf275::t_0e0eb1dc8c6eee 1-14
+.gitignore
+  s_a05161a7dbf275::t_2cc26eb56b27d6 1-8
+.gitmodules
+  s_a05161a7dbf275::t_fb4c80fa2030db 1-12
+AGENTS.md
+  s_a05161a7dbf275::t_77499555b177cb 1-17
+README.md
+  s_a05161a7dbf275::t_237e7d196b7c07 1-59
+docs/contracts.md
+  s_a05161a7dbf275::t_e0c6580cc8d341 1-28
+harness.py
+  s_a05161a7dbf275::t_e26d2e33fba772 1-111
+repos/AgentVision
+  s_a05161a7dbf275::t_888ba1fee00181 1
+repos/GoMall
+  s_a05161a7dbf275::t_1131424bbfc02f 1
+repos/OpsSemantica
+  s_a05161a7dbf275::t_311e3ac7a8623a 1
+repos/onto_benchmark
+  s_a05161a7dbf275::t_ea6be0e726a448 1
+scenarios/gomall/README.md
+  s_a05161a7dbf275::t_fed9f607cf4b73 1-13
+scenarios/gomall/graph.json
+  s_a05161a7dbf275::t_7b1e48588fac2f 1-13
+scenarios/gomall/spans.jsonl
+  s_a05161a7dbf275::t_ce480670a3df68 1-6
+tests/regression.py
+  s_a05161a7dbf275::t_9998b638a7de12 1-67
+workspace.json
+  s_a05161a7dbf275::t_081aa6593ef841 1-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "50a07c39cd06ec45f0fd41487c91ad73b911bb55",
+  "prompts": {},
+  "sessions": {
+    "s_a05161a7dbf275": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a282ea-b21f-7c13-9332-f042c8ddfd73",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "hock1024always <153604065+hock1024always@users.noreply.github.com>"
+    }
+  }
+}
