@@ -1,17 +1,24 @@
-# gra_manage 协作入口
+# gra_manage · Agent 工作入口
 
-先看 README、workspace.json、目标子仓的 AGENTS.md 或 README。主仓维护场景适配、回归与协议。运行时改动回到 OpsSemantica，采集和聚合回到 AgentVision，业务改动回到 GoMall，判定与基准回到 onto_benchmark。
+从工作区根目录启动。根仓维护跨仓约定、适配器和回归。先识别要改变的行为，再进入拥有该行为的仓库。
 
-## 工作顺序
+## 导航
 
-1. 用 git status -sb、git submodule status 和子仓 git status 检查已有工作。首次使用运行 python3 harness.py bootstrap，私仓可用时加 --full。
-2. 进入目标子仓，从锁定版本创建任务分支。子模块初始化后可能处于 detached HEAD，先建分支再开发。保留他人未提交工作。
-3. 在子仓执行对应单测，提交子仓变更。回主仓后显式 git add 仓库名，运行 python3 harness.py test，涉及图谱时加 --full。check 对照暂存区的 gitlink，允许发布前验证下一组版本。
-4. 发布时先让子仓提交在其远端可取，再提交主仓指针与协议改动。用 git diff --cached --submodule=log 审阅。禁止把本地未发布的提交写成远端依赖。
-5. 跟随主仓更新时先核对子仓状态。确认没有独立工作后，用 git submodule update --init -- 仓库名 切换到指定版本。避免批量追踪默认分支或强制重置。
+1. 以当前任务为准，从 [机器清单](workspace.json) 获取职责和路径。执行 `python3 harness.py route 仓库名` 可列出局部入口及可复用资料。
+2. 进入目标仓后先读该目录的 AGENTS.md，缺省时读 README.md。实现行为以锁定源码和可复现测试为据。跨仓字段见 [协议](docs/contracts.md)。若文档冲突，记录差异并修订对应来源。
+3. 查既有结论用 `python3 harness.py search 关键词`。按需打开 [共享 Skill](tools/skills/README.md) 中的工作流程。子仓根目录可用 `python3 ../harness.py route`。
 
-## 交付检查
+| 任务 | 责任位置 |
+| --- | --- |
+| 对象关系、查询深度、CLI | OpsSemantica |
+| 轨迹接入、会话重建 | AgentVision |
+| 商城功能、接口和实际服务 | GoMall |
+| 任务、黄金答案、独立评分 | onto_benchmark |
+| 场景绑定、端到端反例、知识和开发流程 | gra_manage 的 scenarios、tests、knowledge、tools/skills |
 
-- 主仓与公开子仓只使用合成数据或已脱敏样例。私有源文件、访问凭据、真实会话和环境文件不得进入公开提交。
-- 改动协议时增加至少一个能区分正确与错误行为的用例。报告区分离线回放、在线实测和计划能力。
-- 不从待测 Agent 读取参考答案，保留独立验收。真实处置需显式授权并有恢复方案。
+## 交付
+
+- 工作前看 git status 和 git submodule status，保留局部修改。更新版本遵循 [子仓协作流程](tools/skills/gra-submodules/SKILL.md)。
+- 改行为要有能失败的测试。资料修改运行 `python3 harness.py lint`，跨仓改动运行 `python3 harness.py test`，涉及私有语义层加 --full。
+- 只将可公开的脱敏记录写入主仓。区分合成回放、在线实测和计划，说明未验证项。参考答案与被测 Agent 隔离，真实处置需要授权和回退方案。
+- 详细职责、知识更新和交接要求见 [Harness 手册](docs/harness/README.md)。不要把长期规则保存在单次会话里。

@@ -1,9 +1,39 @@
 {
+  "root": {
+    "name": "gra_manage",
+    "purpose": "编排跨仓开发、维护场景绑定、共享知识与 Skill、执行回归",
+    "guide": "AGENTS.md",
+    "entry": "harness.py"
+  },
   "repositories": {
-    "OpsSemantica": {"private": true, "entry": "cli/ops.py", "role": "ontology"},
-    "AgentVision": {"private": false, "entry": "aggregate.py", "role": "observability"},
-    "GoMall": {"private": false, "entry": "idl/product.proto", "role": "application"},
-    "onto_benchmark": {"private": false, "entry": "evaluate.py", "role": "benchmark"}
+    "OpsSemantica": {
+      "role": "ontology",
+      "private": true,
+      "purpose": "维护对象图、语义查询运行时和只读 CLI，判断证据对象能否从指定实体到达",
+      "guide": "AGENTS.md",
+      "entry": "cli/ops.py"
+    },
+    "AgentVision": {
+      "role": "observability",
+      "private": false,
+      "purpose": "处理 Agent 轨迹，校验父子关系、去重并聚合为多轮会话",
+      "guide": "AGENTS.md",
+      "entry": "aggregate.py"
+    },
+    "GoMall": {
+      "role": "application",
+      "private": false,
+      "purpose": "提供独立的电商应用、商品服务接口和缓存实现，用于构造排障及客服场景",
+      "guide": "README.md",
+      "entry": "idl/product.proto"
+    },
+    "onto_benchmark": {
+      "role": "benchmark",
+      "private": false,
+      "purpose": "维护评测任务、参考答案、独立验收器和外部基准索引",
+      "guide": "AGENTS.md",
+      "entry": "evaluate.py"
+    }
   },
   "scenarios": {
     "gomall": {"application": "GoMall", "start": "product:42"}

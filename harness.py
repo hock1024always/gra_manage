@@ -5,6 +5,8 @@ from pathlib import Path
 import subprocess
 import sys
 
+from tools.harness import catalog
+
 ROOT = Path(__file__).resolve().parent
 CONFIG = json.loads((ROOT / "workspace.json").read_text())
 REPOS = CONFIG["repositories"]
@@ -20,6 +22,7 @@ def selected(full):
 
 def check(full):
     names = selected(full)
+    catalog.validate(ROOT, CONFIG, names)
     paths = set(REPOS)
     links = {row.split("\t")[1] for row in run("git", "ls-files", "-s").splitlines()
              if row.startswith("160000 ")}
@@ -87,16 +90,28 @@ def replay(scenario, full):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["bootstrap", "check", "demo", "test"])
+    parser.add_argument("command", choices=["bootstrap", "check", "demo", "test", "route", "search", "lint"])
+    parser.add_argument("query", nargs="?", help="repository for route or keyword for search")
     parser.add_argument("--full", action="store_true", help="include private ontology")
     parser.add_argument("--scenario", choices=CONFIG["scenarios"], default="gomall")
     args = parser.parse_args()
+    if args.command == "route":
+        return catalog.route(ROOT, CONFIG, args.query)
+    if args.command == "search":
+        return catalog.search(ROOT, CONFIG, args.query or "")
+    if args.query:
+        parser.error("only route and search take a query")
+    if args.command == "lint":
+        counts = catalog.validate(ROOT, CONFIG)
+        print("OK: %d skills, %d knowledge articles" % counts)
+        return
     if args.command == "bootstrap":
         bootstrap(args.full)
     check(args.full)
     if args.command in ("demo", "test"):
         replay(args.scenario, args.full)
     if args.command == "test":
+        run(sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests")
         run(sys.executable, "-B", "tests/regression.py", *(["--full"] if args.full else []))
 
 

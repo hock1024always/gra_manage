@@ -10,5 +10,6 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - run: python3 harness.py lint
       - run: python3 harness.py bootstrap
       - run: python3 harness.py test

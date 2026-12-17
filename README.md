@@ -4,6 +4,30 @@
 
 工作区根目录就是 gra_manage 的 Git 根目录。四个子模块直接位于根目录，已有主仓时从根目录运行命令即可。
 
+## 仓库分工
+
+| 仓库 | 维护范围 |
+| --- | --- |
+| [gra_manage](docs/harness/README.md) | 任务路由、场景适配、跨仓协议、知识与共享 Skill |
+| [OpsSemantica](OpsSemantica) · 私有 | Ontology / UModel 语义层、图、查询运行时与 CLI |
+| [AgentVision](AgentVision) | Agent 轨迹采集与聚合，当前从 JSONL 离线聚合 |
+| [GoMall](GoMall) | 独立电商应用，提供商品服务与基础设施上下文 |
+| [onto_benchmark](onto_benchmark) | 任务、参考答案、验收器、外部基准索引 |
+
+各子仓使用 Git submodule 锁定提交。[workspace.json](workspace.json) 管理职责与场景入口。子模块 URL 相对主仓解析，同一 GitHub 账户下可使用 SSH 或 HTTPS。
+
+## 第一次接手项目
+
+从 [职责与排查手册](docs/harness/README.md) 判断改哪个仓库。[知识目录](knowledge/README.md) 记录已验证结论，[Skill 目录](tools/skills/README.md) 维护可重复的操作。以下命令即使尚未初始化子仓也能使用。
+
+```bash
+python3 harness.py route AgentVision
+python3 harness.py search 证据
+python3 harness.py lint
+```
+
+从任一已挂载的子仓根目录运行 `python3 ../harness.py route` 可自动定位当前仓库。技能统一维护在 tools/skills，.agents、.codex 和 .claude 共用它的相对软链接。
+
 ## 快速复现
 
 需要 Git 和 Python 3.9+，仅使用标准库。公开版无需模型密钥、容器或私有仓权限。
@@ -31,18 +55,7 @@ python3 harness.py test --full
 | `python3 harness.py demo --scenario gomall` | 输出离线样例评分 |
 | `python3 harness.py test` | 运行样例及回归用例，失败返回非零 |
 
-所有命令可加 `--full`。未取得私仓权限时请使用默认模式，避免直接递归克隆。
-
-## 仓库分工
-
-| 子模块 | 维护范围 |
-| --- | --- |
-| [OpsSemantica](OpsSemantica) · 私有 | Ontology / UModel 语义层、图、查询运行时与 CLI |
-| [AgentVision](AgentVision) | Agent 轨迹采集与聚合，当前从 JSONL 离线聚合 |
-| [GoMall](GoMall) | 独立电商应用，提供商品服务与基础设施上下文 |
-| [onto_benchmark](onto_benchmark) | 任务、参考答案、验收器、外部基准索引 |
-
-各子仓使用 Git submodule 锁定提交。[workspace.json](workspace.json) 管理职责与场景入口。子模块 URL 相对主仓解析，同一 GitHub 账户下可使用 SSH 或 HTTPS。
+上表命令可加 `--full`。未取得私仓权限时请使用默认模式，避免直接递归克隆。
 
 ## 第一个场景
 
