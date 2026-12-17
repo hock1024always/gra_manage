@@ -1,0 +1,33 @@
+.gitignore
+  s_a05161a7dbf275::t_8f905acbace94c 9-11
+.gitmodules
+  s_a05161a7dbf275::t_67bd8883c764df 2,5,8,11
+AGENTS.md
+  s_a05161a7dbf275::t_7a565130c71552 9,11
+OpsSemantica
+  s_a05161a7dbf275::t_0b4db4ae3caccc 1
+README.md
+  s_a05161a7dbf275::t_014a8fd526e919 5-6,12-13,40-43
+harness.py
+  s_a05161a7dbf275::t_f7aea8029143a4 23-24,29,48,59,66,84
+scenarios/gomall/README.md
+  s_a05161a7dbf275::t_2b9fdd5c674171 5-7
+tests/regression.py
+  s_a05161a7dbf275::t_dd3fe4950fec87 15,47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "a06d7be5be2dd1af1057ad224b759aa8735fbcea",
+  "prompts": {},
+  "sessions": {
+    "s_a05161a7dbf275": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a282ea-b21f-7c13-9332-f042c8ddfd73",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "hock1024always <153604065+hock1024always@users.noreply.github.com>"
+    }
+  }
+}
